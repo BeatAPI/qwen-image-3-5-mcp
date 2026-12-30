@@ -1,0 +1,39 @@
+name: Register published MCP package
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Reviewed full commit SHA on main
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  register:
+    if: github.repository == 'BeatAPI/qwen-image-3-5-mcp' && github.ref == 'refs/heads/main' && inputs.approved_commit == github.sha
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Check public npm identity
+        run: |
+          set -euo pipefail
+          pkg="$(node -p 'let p=require("./package.json"); p.name+"@"+p.version')"
+          test "$(npm view "$pkg" mcpName)" = "$(node -p 'require("./server.json").name')"
+          test "$(npm view "$pkg" version)" = "$(node -p 'require("./server.json").version')"
+      - name: Register using GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.62/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '5cde7ce9e8a4e5e0829d654ad51a93daf745346d359f3f14631ff8a6611e1420  publisher.tar.gz' | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

@@ -1,0 +1,40 @@
+name: Publish reviewed packages
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Reviewed full commit SHA on main
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.repository == 'BeatAPI/qwen-image-3-5-mcp' && github.ref == 'refs/heads/main' && inputs.approved_commit == github.sha
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download reviewed release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/v0.1.0 --jq .sha)" = "$GITHUB_SHA"
+          mkdir dist
+          gh release download v0.1.0 -R "$GITHUB_REPOSITORY" --pattern "beatapi-qwen-image-3-5-mcp-0.1.0.tgz" --dir dist
+          echo 'be77efa521c7969455f3da9f3ac05ed04d80f244c692b8bdbd37cea75f4e6246  dist/beatapi-qwen-image-3-5-mcp-0.1.0.tgz' | sha256sum -c -
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Publish via npm trusted publishing
+        working-directory: source
+        run: |
+          set -euo pipefail
+          npm --version
+          npm publish ../dist/*.tgz --access public --provenance --ignore-scripts

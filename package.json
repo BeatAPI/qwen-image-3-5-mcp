@@ -1,0 +1,54 @@
+{
+  "name": "@beatapi/qwen-image-3-5-mcp",
+  "description": "Qwen-Image-3.5 API planning via MCP with offline checks and opt-in paid 2.1 tasks",
+  "version": "0.1.0",
+  "author": "BeatAPI",
+  "license": "MIT",
+  "keywords": [
+    "qwen-image-3-5",
+    "qwen-image",
+    "qwen",
+    "alibaba",
+    "beatapi",
+    "image-editing",
+    "image-generation",
+    "text-to-image",
+    "image-to-image",
+    "multi-image",
+    "transparent-png",
+    "prompt-engineering",
+    "offline-tools",
+    "migration",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "stdio",
+    "nodejs",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeatAPI/qwen-image-3-5-mcp.git"
+  },
+  "homepage": "https://beatapi.io/qwen-image-2-1-api",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "mcpName": "io.github.BeatAPI/qwen-image-3-5-mcp",
+  "bin": {
+    "qwen-image-3-5-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "plan.js",
+    "server.json",
+    "assets/cover.svg",
+    "live.js"
+  ]
+}

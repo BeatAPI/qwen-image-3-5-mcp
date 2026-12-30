@@ -1,0 +1,24 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm pack --ignore-scripts
+      - name: Build and check stdio in an offline container
+        run: |
+          set -euo pipefail
+          docker build -t brief:ci .
+          docker run --rm -i --network none brief:ci <<'RPC' > replies.jsonl
+          {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}
+          {"jsonrpc":"2.0","method":"notifications/initialized"}
+          {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+          RPC
+          jq -es '.[1].result.tools | map(.name) == ["plan35","compare21","live21","resume21"]' replies.jsonl
