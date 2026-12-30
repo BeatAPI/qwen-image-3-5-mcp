@@ -26,9 +26,9 @@ Make sure the client can find `qwen-image-3-5-mcp` on its PATH. Add this stdio c
 {
   "mcpServers": {
     "qwen35": {
+      "args": [],
       "command":
-        "qwen-image-3-5-mcp",
-      "args": []
+        "qwen-image-3-5-mcp"
     }
   }
 }
@@ -38,7 +38,8 @@ Ask your agent to call **plan35** with this brief.
 
 ```json
 {
-  "prompt": "Cut out the mug.",
+  "prompt":
+    "Cut out the mug.",
   "references": ["mug.png"],
   "keep": ["logo"],
   "edits": [
@@ -53,7 +54,8 @@ The text result contains JSON with two steps and an alpha check. Call **compare2
 For a local container, run these commands from the checkout.
 
 ```sh
-docker build -t qwen35-brief .
+docker build \
+  -t qwen35-brief .
 docker run --rm -i \
   --network none \
   qwen35-brief
@@ -86,7 +88,7 @@ Keep the client configuration above free of secrets. Inject `BEATAPI_API_KEY` th
   },
   "job": "mug-blue-01",
   "confirm":
-    "PAY 2.1 1K x1 mug-blue-01"
+ "PAY 2.1 1K x1 mug-blue-01"
 }
 ```
 
