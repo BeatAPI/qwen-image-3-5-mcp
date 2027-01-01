@@ -4,7 +4,7 @@ Ask your agent to break a retouching job into reviewable steps. The logo and han
 
 **3.5 planning stays offline.** Only an explicitly approved 2.1 task can generate an image and incur a charge.
 
-[Current 2.1 transition page](https://beatapi.io/qwen-image-2-1-api) · [2.1 API docs](https://beatapi.io/docs/api-reference/image-api/qwen-image-2-1) · [BeatAPI pricing](https://beatapi.io/pricing)
+[Qwen-Image-3.5 API](https://beatapi.io/qwen-image-3-5-api) · [EP19 on Spotify](https://open.spotify.com/episode/4C0ajkR5HI7aRy1VMzPmg2) · [2.1 API docs](https://beatapi.io/docs/api-reference/image-api/qwen-image-2-1) · [BeatAPI pricing](https://beatapi.io/pricing)
 
 Use the [Qwen-Image-3.5 guide](https://beatapi.gitbook.io/beatapi/model-guides/qwen-image-3-5-api-guide) to plan a separate pass for transparent output.
 
